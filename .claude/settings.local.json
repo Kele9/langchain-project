@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run *)",
+      "WebSearch",
+      "WebFetch(domain:www.alibabacloud.com)",
+      "Bash(PYTHONIOENCODING=utf-8 uv run python 私厨管家.py)",
+      "Bash(PYTHONIOENCODING=utf-8 uv run python -c ' *)",
+      "PowerShell(Get-ChildItem -Path \"D:\\\\python_project\\\\langchain_project\\\\app\\\\static\\\\_next\" -Recurse -File | ForEach-Object { $_.FullName })",
+      "PowerShell(claude plugins *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(npm *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "PowerShell(Test-Path *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:skills.sh)",
+      "WebFetch(domain:www.cnblogs.com)",
+      "PowerShell([Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; try { $response = Invoke-WebRequest -Uri \"https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md\" -UseBasicParsing -TimeoutSec 15; $response.Content } catch { Write-Output \"ERROR: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -gt 1GB } | Select-Object Name, Root, @{N='Free\\(GB\\)';E={[math]::Round\\($_.Free/1GB,1\\)}} | Format-Table)",
+      "PowerShell($installer = \"$env:TEMP\\\\GitInstaller.exe\"; $logFile = \"$env:TEMP\\\\git-install.log\"; $args = @\\(\"/VERYSILENT\", \"/DIR=D:\\\\Git\", \"/NORESTART\", \"/LOG=$logFile\", \"/COMPONENTS=icons,ext\\\\shellhere,ext\\\\guihere,gitlfs,assoc,assoc_sh,windowsterminal\"\\); Start-Process -FilePath $installer -ArgumentList $args -Wait -NoNewWindow; Write-Output \"Exit code: $LASTEXITCODE\"; if \\(Test-Path \"D:\\\\Git\\\\bin\\\\git.exe\"\\) { Write-Output \"Git installed successfully at D:\\\\Git\" } else { Write-Output \"Installation may have failed\" })",
+      "PowerShell(git *)",
+      "PowerShell([Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; try { $response = Invoke-WebRequest -Uri \"https://raw.githubusercontent.com/vercel-labs/skills/main/skills/skill-creator/SKILL.md\" -UseBasicParsing -TimeoutSec 15; $response.Content } catch { Write-Output \"ERROR: $\\($_.Exception.Message\\)\" })",
+      "PowerShell([Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; try { $response = Invoke-WebRequest -Uri \"https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/skill-creator/skills/skill-creator/SKILL.md\" -UseBasicParsing -TimeoutSec 15; $response.Content } catch { Write-Output \"ERROR: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(npx skills add obra/superpowers -g -y)",
+      "PowerShell($url = \"https://github.com/obra/superpowers/archive/refs/heads/main.zip\"; $zip = \"$env:TEMP\\\\superpowers.zip\"; Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing; Write-Output \"Downloaded to: $zip\")",
+      "PowerShell(Expand-Archive *)",
+      "PowerShell(Get-Item *)",
+      "PowerShell($orgs = @\\(\"anthropics\", \"anthropic\", \"obra\"\\); foreach \\($org in $orgs\\) { $url = \"https://github.com/$org/frontend-design\"; try { $response = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -TimeoutSec 10; Write-Output \"$url → $\\($response.StatusCode\\)\" } catch { Write-Output \"$url → FAILED\" } })",
+      "PowerShell($url = \"https://api.github.com/repos/anthropics/claude-code/contents/plugins/frontend-design/skills/frontend-design\"; $response = Invoke-WebRequest -Uri $url -UseBasicParsing -Headers @{\"Accept\" = \"application/vnd.github.v3+json\"}; \\($response.Content | ConvertFrom-Json\\) | ForEach-Object { \"$\\($_.name\\) \\($\\($_.type\\)\\)\" })",
+      "PowerShell(New-Item *)",
+      "PowerShell(winget install *)",
+      "PowerShell(npm install *)",
+      "PowerShell(cc-connect *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(git config *)"
+    ]
+  }
+}
