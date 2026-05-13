@@ -1,19 +1,19 @@
 <div align="center">
-  <img src="resources/agent.png" alt="Personal Chief Logo" width="120" />
+  <img src="resources/agent.png" alt="Product Scout Logo" width="120" />
 
-  # 私厨 · Personal Chief
+  # Product Scout · 跨境电商智能选品
 
   <p>
-    <em>拍一张食材照片，AI 私人厨师为你量身定制食谱</em>
+    <em>拍照即分析 — AI 驱动产品卖点提炼与详情页生成</em>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14" />
+    <img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/FastAPI-0.136-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
     <img src="https://img.shields.io/badge/LangGraph-1.1-1C3C3C?logo=langchain&logoColor=white" alt="LangGraph" />
-    <img src="https://img.shields.io/badge/Next.js-15-black?logo=next.js&logoColor=white" alt="Next.js" />
-    <img src="https://img.shields.io/badge/Qwen3-Omni--Flash-615ced" alt="Qwen3 Omni Flash" />
-    <img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT" />
+    <img src="https://img.shields.io/badge/Qwen3-Omni--Flash-615ced" alt="Qwen3" />
+    <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
+    <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="Version" />
   </p>
 </div>
 
@@ -21,55 +21,57 @@
 
 ## 项目简介
 
-**私厨 (Personal Chief)** 是一个基于 LangGraph 多模态 AI Agent 的智能食谱推荐系统。你只需**拍照上传手边食材**，AI 会自动识别食材、评估新鲜度，并通过联网搜索为你推荐最佳食谱方案。
+**Product Scout** 是一个基于 LangGraph 多模态 AI Agent 的跨境电商智能选品工具。只需**上传一张产品图片**，AI 会自动：
 
-核心工作流：
+- **识别产品** — 品类、材质、外观特征、目标市场定位
+- **市场调研** — 实时搜索 Amazon/Wish/Shopee/Temu 等平台售价与爆款趋势
+- **卖点提炼** — 从功能卖点、情感卖点、场景卖点三个维度深度分析
+- **生成详情页** — 输出完整英文 Product Detail Page 模板 + 中文卖点速览表
 
 ```
-拍照食材  →  多模态识别  →  Web 搜索食谱  →  营养/难度评分  →  结构化推荐报告
+产品图片 → 多模态识别 → Web 市场调研 → 三维卖点提炼 → 详情页模板输出
 ```
 
-系统会对每个候选食谱从**营养价值**和**制作难度**两个维度进行量化打分，按得分排序，优先推荐既营养又简单易做的菜品。
+## 页面预览
+
+<div align="center">
+  <img src="resources/f0c51e45-fe42-4f6d-80de-1e6331740b5a.png" alt="Screenshot" width="700" />
+</div>
 
 ## 功能特性
 
-- **多模态食材识别** — 基于 Qwen3-Omni-Flash，支持图片 + 文字混合输入
-- **智能食谱搜索** — 集成 Tavily Search，实时查询互联网食谱资源
-- **多维度评分排序** — 营养价值 + 制作难度双维度量化
-- **流式对话体验** — Server-Sent Events (SSE) 实时流式输出
-- **会话记忆** — SQLite 持久化历史记录，支持多轮对话上下文
-- **简洁前端** — Next.js 静态导出，响应式设计
-- **微信接入** — 通过 cc-connect 桥接，微信内直接对话
+- **多模态产品识别** — Qwen3-Omni-Flash，支持图片 + 文字混合输入
+- **实时市场调研** — 集成 Tavily Search，搜索全球电商平台产品信息
+- **三维卖点提炼** — 功能卖点 / 情感卖点 / 场景卖点 + S/A/B 优先级
+- **详情页自动生成** — 英文 Listing 模板，含标题、参数表、A+ Content、FAQ
+- **目标市场适配** — 欧美 / 东南亚 / 日韩 / 中东 / 拉美 / 全球
+- **流式输出** — SSE 实时流式，逐字呈现分析结果
+- **会话管理** — SQLite 持久化，支持多轮分析与历史回溯
+- **现代 UI** — 深色专业面板，卡片布局，响应式设计
 
 ## 项目结构
 
 ```
 langchain_project/
 ├── app/
-│   ├── main.py                  # FastAPI 应用入口 + CORS + 静态文件挂载
+│   ├── main.py                     # FastAPI 应用入口
 │   ├── agents/
-│   │   └── personal_chief.py    # LangGraph Agent：识别 → 搜索 → 评分 → 输出
+│   │   ├── product_agent.py        # 选品 Agent：识别 → 搜索 → 卖点 → 详情页
+│   │   └── personal_chief.py       # (旧) 私厨 Agent
 │   ├── api/v1/
-│   │   ├── chat.py              # 对话 API（流式/历史/清空）
-│   │   └── oss.py               # OSS 上传签名 API
+│   │   ├── chat.py                 # 产品分析 API（流式/历史/清空）
+│   │   └── oss.py                  # OSS 上传签名 API
 │   ├── models/
-│   │   └── schemas.py           # Pydantic 数据模型
+│   │   └── schemas.py              # Pydantic 数据模型
 │   ├── common/
-│   │   └── logger.py            # 日志配置
-│   ├── db/                      # SQLite 数据库
-│   └── static/                  # Next.js 前端静态资源
-├── notebook/                    # Jupyter 学习笔记
-│   ├── 1.1_OpenAI.ipynb
-│   ├── 2.1_helloworld.ipynb
-│   ├── 2.2_models.ipynb
-│   ├── 2.3_messages.ipynb
-│   ├── 2.4_prompt.ipynb
-│   ├── 2.5_tools.ipynb
-│   ├── 2.6_memory.ipynb
-│   └── 2.7_实战.ipynb
-├── resources/                   # 图片资源 & 数据库
-├── langgraph.json               # LangGraph CLI 配置
-├── pyproject.toml               # 项目依赖 (uv)
+│   │   └── logger.py               # 日志配置
+│   ├── db/                         # SQLite 数据库
+│   └── static/
+│       └── index.html              # 前端 SPA（全新设计）
+├── notebook/                       # Jupyter 学习笔记
+├── resources/                      # 图片资源
+├── langgraph.json                  # LangGraph 配置
+├── pyproject.toml                  # 项目依赖 (uv)
 └── uv.lock
 ```
 
@@ -77,131 +79,105 @@ langchain_project/
 
 | 层级 | 技术 | 说明 |
 |---|---|---|
-| **AI 模型** | Qwen3-Omni-Flash (DashScope) | 多模态大模型，支持图/文/音 |
-| **Agent 框架** | LangGraph 1.1 | 状态图驱动的 Agent 编排 |
-| **记忆** | LangGraph SQLite Checkpoint | 会话持久化 & 历史回溯 |
-| **搜索工具** | Tavily Search | 实时互联网食谱检索 |
-| **后端** | FastAPI 0.136 + Uvicorn | 高性能异步 API |
-| **前端** | Next.js 15 (静态导出) | Turbopack 构建 |
-| **OSS** | Alibaba Cloud OSS v2 | 图片上传存储 |
-| **包管理** | uv | 极速 Python 依赖管理 |
-
-## 架构图
-
-<div align="center">
-  <img src="resources/agent-flow2.png" alt="Agent Flow" width="700" />
-</div>
+| **AI 模型** | Qwen3-Omni-Flash (DashScope) | 多模态大模型 |
+| **Agent 框架** | LangGraph 1.1 | 状态图 Agent 编排 |
+| **记忆** | SQLite Checkpoint | 会话持久化 |
+| **搜索** | Tavily Search | 实时电商市场数据 |
+| **后端** | FastAPI 0.136 + Uvicorn | 异步 API |
+| **前端** | Vanilla HTML/CSS/JS | 零构建步骤 SPA |
+| **包管理** | uv | Python 依赖管理 |
 
 ## 快速开始
 
 ### 环境要求
 
 - Python >= 3.14
-- uv（推荐）或 pip
+- uv（推荐）
 
 ### 安装
 
 ```bash
-# 克隆项目
 git clone https://github.com/Kele9/langchain-project.git
 cd langchain-project
-
-# 安装依赖
 uv sync
-
-# 配置环境变量
-cp .env.example .env
-# 编辑 .env 填入 API Key:
-#   DASHSCOPE_API_KEY=your_dashscope_api_key
-#   DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-#   TAVILY_API_KEY=your_tavily_api_key
-#   OSS_ACCESS_KEY_ID=your_oss_access_key
-#   OSS_ACCESS_KEY_SECRET=your_oss_secret
 ```
 
-### 启动服务
+### 配置环境变量
+
+创建 `.env` 文件：
+
+```env
+DASHSCOPE_API_KEY=your_dashscope_api_key
+DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+TAVILY_API_KEY=your_tavily_api_key
+```
+
+### 启动
 
 ```bash
-# 方式一：直接启动
 python -m app.main
-
-# 方式二：LangGraph CLI
-langgraph dev
+# 访问 http://localhost:8001
 ```
 
-访问 **http://localhost:8001** 打开前端界面。
-
-### API 端点
+## API
 
 | Method | Path | 说明 |
 |---|---|---|
-| `POST` | `/api/v1/chat/stream` | 流式对话，SSE 实时输出 |
+| `POST` | `/api/v1/chat/stream` | 流式产品分析 |
 | `GET` | `/api/v1/chat/messages?thread_id=xxx` | 获取会话历史 |
-| `DELETE` | `/api/v1/chat/messages?thread_id=xxx` | 清空会话历史 |
-| `POST` | `/api/v1/oss/upload-signature` | 获取 OSS 上传签名 |
+| `DELETE` | `/api/v1/chat/messages?thread_id=xxx` | 清空会话 |
 
-**对话请求示例：**
+**请求示例：**
 
 ```json
 {
-  "message": "帮我看看这些食材能做什么菜？",
-  "image_url": "https://oss.example.com/ingredients.jpg",
-  "thread_id": "user_session_001"
+  "message": "分析这款产品",
+  "image_url": "https://oss.example.com/product.jpg",
+  "thread_id": "session_001",
+  "target_market": "欧美"
 }
 ```
 
-## Agent 工作流程
+## Agent 工作流
 
 ```
-User Message (Text + Image)
+User Input (Image + Text)
        │
        ▼
-┌─────────────────┐
-│  1. 食材识别评估   │  ← Qwen3-Omni-Flash 多模态
-│  整理可用食材清单   │
-└────────┬────────┘
+┌──────────────────┐
+│ 1. 产品识别定位    │  ← Qwen3-Omni-Flash 多模态
+│ 品类/材质/目标市场  │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│  2. 智能食谱检索   │  ← Tavily Web Search
-│  联网搜索候选食谱   │
-└────────┬────────┘
+┌──────────────────┐
+│ 2. 市场调研       │  ← Tavily Web Search
+│ 全网售价/爆款/竞品  │
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│  3. 多维度评分    │  ← Agent 自主评估
-│  营养 × 难度     │
-└────────┬────────┘
+┌──────────────────┐
+│ 3. 三维卖点提炼    │  ← Agent 深度分析
+│ 功能/情感/场景+S/A/B│
+└────────┬─────────┘
          │
          ▼
-┌─────────────────┐
-│  4. 结构化输出    │  ← 排序 + 推荐理由 + 图片
-│  完整推荐报告     │
-└─────────────────┘
+┌──────────────────┐
+│ 4. 详情页生成     │
+│ 英文Listing +     │
+│ 中文速览表        │
+└──────────────────┘
 ```
 
 ## 微信接入
 
-本项目已配置 [cc-connect](https://github.com/chenhg5/cc-connect) 桥接，支持在**个人微信**中直接使用 AI 私厨：
+支持通过 [cc-connect](https://github.com/chenhg5/cc-connect) 桥接至个人微信：
 
-1. 安装 cc-connect: `npm install -g cc-connect`
-2. 微信扫码绑定: `cc-connect weixin setup --project langchain-project`
-3. 启动服务: `cc-connect -config ~/.cc-connect/config.toml`
-
-微信内支持的命令：`/new` `/list` `/history` `/mode` `/help`
-
-## 学习路径
-
-`notebook/` 目录包含从零到一的 LangChain 学习笔记：
-
-1. **1.1 OpenAI** — OpenAI SDK 基础
-2. **2.1 Hello World** — LangChain 入门
-3. **2.2 Models** — 模型调用与切换
-4. **2.3 Messages** — 消息结构与流式输出
-5. **2.4 Prompt** — 提示词工程
-6. **2.5 Tools** — 工具调用
-7. **2.6 Memory** — 会话记忆
-8. **2.7 实战** — 完整 Agent 开发
+```bash
+npm install -g cc-connect
+cc-connect weixin setup --project langchain-project
+cc-connect -config ~/.cc-connect/config.toml
+```
 
 ## 许可证
 
@@ -210,5 +186,5 @@ MIT License © 2025 Kele9
 ---
 
 <div align="center">
-  <sub>Built with LangChain · LangGraph · FastAPI · Qwen</sub>
+  <sub>Built with LangChain · LangGraph · FastAPI · Qwen Omni</sub>
 </div>

@@ -33,7 +33,11 @@
       "PowerShell(npm install *)",
       "PowerShell(cc-connect *)",
       "PowerShell(Remove-Item *)",
-      "PowerShell(git config *)"
+      "PowerShell(git config *)",
+      "PowerShell(git commit *)",
+      "PowerShell(gh auth *)",
+      "PowerShell(gh repo *)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); npx skills add github/awesome-copilot@create-readme -g -y)"
     ]
   }
 }

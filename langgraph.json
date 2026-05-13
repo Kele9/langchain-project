@@ -1,7 +1,7 @@
 {
     "dependencies": ["."],
     "graphs": {
-        "chief_agent": "./app/agents/personal_chief.py:agent"
+        "product_agent": "./app/agents/product_agent.py:agent"
     },
     "env": ".env"
 }
